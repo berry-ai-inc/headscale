@@ -1350,5 +1350,13 @@ func TestPeerMapDuplicateNodeIDMatchesOldScan(t *testing.T) {
 		require.Equal(t, []string{"router"},
 			names(BuildPeerMapIndexed(sl, pm.matchers)[types.NodeID(1)]),
 			"indexed build keeps each entry's own routes")
+
+		// And this is the wiring check for the whole change: BuildPeerMap
+		// must produce the indexed answer here, not the old scan's. It is
+		// the only input in the suite where the two provably differ, so it
+		// is the only place a silent revert of the integration shows up.
+		require.Equal(t, []string{"router"},
+			names(pm.BuildPeerMap(sl)[types.NodeID(1)]),
+			"BuildPeerMap must be wired to the indexed build")
 	})
 }
