@@ -55,8 +55,8 @@ nfpms:
     package_name: headscale
     priority: optional
     vendor: headscale
-    maintainer: Kristoffer Dalby <kristoffer@dalby.cc>
-    homepage: https://github.com/juanfont/headscale
+    maintainer: Berry AI <boenshao@berry-ai.com>
+    homepage: https://github.com/berry-ai-inc/headscale
     description: |-
       Open source implementation of the Tailscale control server.
       Headscale aims to implement a self-hosted, open source alternative to the
@@ -92,64 +92,68 @@ nfpms:
         - no-manual-page
         - statically-linked-binary
 
-kos:
-  - id: ghcr
-    repositories:
-      - ghcr.io/juanfont/headscale
-      - headscale/headscale
-
-    # bare tells KO to only use the repository
-    # for tagging and naming the container.
-    bare: true
-    base_image: gcr.io/distroless/base-debian13
-    build: headscale
-    main: ./cmd/headscale
-    env:
-      - CGO_ENABLED=0
-    platforms:
-      - linux/amd64
-      - linux/arm64
-    tags:
-      - "{{ if not .Prerelease }}latest{{ end }}"
-      - "{{ if not .Prerelease }}{{ .Major }}.{{ .Minor }}.{{ .Patch }}{{ end }}"
-      - "{{ if not .Prerelease }}{{ .Major }}.{{ .Minor }}{{ end }}"
-      - "{{ if not .Prerelease }}{{ .Major }}{{ end }}"
-      - "{{ if not .Prerelease }}v{{ .Major }}.{{ .Minor }}.{{ .Patch }}{{ end }}"
-      - "{{ if not .Prerelease }}v{{ .Major }}.{{ .Minor }}{{ end }}"
-      - "{{ if not .Prerelease }}v{{ .Major }}{{ end }}"
-      - "{{ if not .Prerelease }}stable{{ else }}unstable{{ end }}"
-      - "{{ .Tag }}"
-      - '{{ trimprefix .Tag "v" }}'
-      - "sha-{{ .ShortCommit }}"
-    creation_time: "{{.CommitTimestamp}}"
-    ko_data_creation_time: "{{.CommitTimestamp}}"
-
-  - id: ghcr-debug
-    repositories:
-      - ghcr.io/juanfont/headscale
-      - headscale/headscale
-
-    bare: true
-    base_image: gcr.io/distroless/base-debian13:debug
-    build: headscale
-    main: ./cmd/headscale
-    env:
-      - CGO_ENABLED=0
-    platforms:
-      - linux/amd64
-      - linux/arm64
-    tags:
-      - "{{ if not .Prerelease }}latest-debug{{ end }}"
-      - "{{ if not .Prerelease }}{{ .Major }}.{{ .Minor }}.{{ .Patch }}-debug{{ end }}"
-      - "{{ if not .Prerelease }}{{ .Major }}.{{ .Minor }}-debug{{ end }}"
-      - "{{ if not .Prerelease }}{{ .Major }}-debug{{ end }}"
-      - "{{ if not .Prerelease }}v{{ .Major }}.{{ .Minor }}.{{ .Patch }}-debug{{ end }}"
-      - "{{ if not .Prerelease }}v{{ .Major }}.{{ .Minor }}-debug{{ end }}"
-      - "{{ if not .Prerelease }}v{{ .Major }}-debug{{ end }}"
-      - "{{ if not .Prerelease }}stable-debug{{ else }}unstable-debug{{ end }}"
-      - "{{ .Tag }}-debug"
-      - '{{ trimprefix .Tag "v" }}-debug'
-      - "sha-{{ .ShortCommit }}-debug"
+# Disabled in this fork: these push to ghcr.io/juanfont/headscale and
+# headscale/headscale, which this fork cannot write to. To re-enable, uncomment
+# this section, repoint both repositories lists, and restore the two
+# docker/login-action steps in .github/workflows/release.yml.
+# kos:
+#   - id: ghcr
+#     repositories:
+#       - ghcr.io/juanfont/headscale
+#       - headscale/headscale
+#
+#     # bare tells KO to only use the repository
+#     # for tagging and naming the container.
+#     bare: true
+#     base_image: gcr.io/distroless/base-debian13
+#     build: headscale
+#     main: ./cmd/headscale
+#     env:
+#       - CGO_ENABLED=0
+#     platforms:
+#       - linux/amd64
+#       - linux/arm64
+#     tags:
+#       - "{{ if not .Prerelease }}latest{{ end }}"
+#       - "{{ if not .Prerelease }}{{ .Major }}.{{ .Minor }}.{{ .Patch }}{{ end }}"
+#       - "{{ if not .Prerelease }}{{ .Major }}.{{ .Minor }}{{ end }}"
+#       - "{{ if not .Prerelease }}{{ .Major }}{{ end }}"
+#       - "{{ if not .Prerelease }}v{{ .Major }}.{{ .Minor }}.{{ .Patch }}{{ end }}"
+#       - "{{ if not .Prerelease }}v{{ .Major }}.{{ .Minor }}{{ end }}"
+#       - "{{ if not .Prerelease }}v{{ .Major }}{{ end }}"
+#       - "{{ if not .Prerelease }}stable{{ else }}unstable{{ end }}"
+#       - "{{ .Tag }}"
+#       - '{{ trimprefix .Tag "v" }}'
+#       - "sha-{{ .ShortCommit }}"
+#     creation_time: "{{.CommitTimestamp}}"
+#     ko_data_creation_time: "{{.CommitTimestamp}}"
+#
+#   - id: ghcr-debug
+#     repositories:
+#       - ghcr.io/juanfont/headscale
+#       - headscale/headscale
+#
+#     bare: true
+#     base_image: gcr.io/distroless/base-debian13:debug
+#     build: headscale
+#     main: ./cmd/headscale
+#     env:
+#       - CGO_ENABLED=0
+#     platforms:
+#       - linux/amd64
+#       - linux/arm64
+#     tags:
+#       - "{{ if not .Prerelease }}latest-debug{{ end }}"
+#       - "{{ if not .Prerelease }}{{ .Major }}.{{ .Minor }}.{{ .Patch }}-debug{{ end }}"
+#       - "{{ if not .Prerelease }}{{ .Major }}.{{ .Minor }}-debug{{ end }}"
+#       - "{{ if not .Prerelease }}{{ .Major }}-debug{{ end }}"
+#       - "{{ if not .Prerelease }}v{{ .Major }}.{{ .Minor }}.{{ .Patch }}-debug{{ end }}"
+#       - "{{ if not .Prerelease }}v{{ .Major }}.{{ .Minor }}-debug{{ end }}"
+#       - "{{ if not .Prerelease }}v{{ .Major }}-debug{{ end }}"
+#       - "{{ if not .Prerelease }}stable-debug{{ else }}unstable-debug{{ end }}"
+#       - "{{ .Tag }}-debug"
+#       - '{{ trimprefix .Tag "v" }}-debug'
+#       - "sha-{{ .ShortCommit }}-debug"
 
 checksum:
   name_template: "checksums.txt"
