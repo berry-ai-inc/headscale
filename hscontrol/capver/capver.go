@@ -1,6 +1,11 @@
 package capver
 
-//go:generate go run ../../tools/capver/main.go
+// The generated files in this package are refreshed by hand, not by `make
+// generate`: the generator reads the live Tailscale container registry, so its
+// output changes when Tailscale publishes a release rather than when this
+// repository changes. Refresh with:
+//
+//	cd tools/capver && go run .
 
 import (
 	"maps"
