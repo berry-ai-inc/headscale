@@ -1,6 +1,9 @@
+// Command capver regenerates the capability version tables in hscontrol/capver
+// from the Tailscale container tags published on the registry. It reads and
+// writes paths relative to this directory, so run it as:
+//
+//	cd tools/capver && go run .
 package main
-
-//go:generate go run main.go
 
 import (
 	"context"
